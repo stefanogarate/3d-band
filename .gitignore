@@ -19,6 +19,7 @@ node_modules
 .npm
 dist
 .DS_Store
+.openidea
 
 # dotenv environment variable files
 .env

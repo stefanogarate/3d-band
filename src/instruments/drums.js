@@ -58,7 +58,7 @@ export function createDrums() {
 
   /* ---------------- snare ---------------- */
   const snare = new THREE.Group();
-  snare.position.set(0.01, 0.72, 0.42);
+  snare.position.set(0.01, 0.72, 0.6);
   group.add(snare);
 
   const snareShell = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.115, 14), shellMat);
@@ -78,7 +78,7 @@ export function createDrums() {
   group.add(snareStand);
 
   /* ---------------- hi-hat ---------------- */
-  const hat = { x: 0.45, z: 0.3 };
+  const hat = { x: 0.45, z: 0.6 };
   const hatRod = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.9, 6), standMat);
   hatRod.position.set(hat.x, 0.45, hat.z);
   group.add(hatRod);
@@ -97,17 +97,17 @@ export function createDrums() {
 
   /* ---------------- crash ---------------- */
   const crash = makeCymbal(0.245, cymbalMat, chrome);
-  crash.position.set(-0.43, 1.2, 0.3);
+  crash.position.set(-0.43, 1.2, 0.6);
   crash.rotation.set(-0.1, 0, 0.2);
   group.add(crash);
 
   const crashStand = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 1.18, 6), standMat);
-  crashStand.position.set(-0.43, 0.59, 0.3);
+  crashStand.position.set(-0.41, 0.59, 0.6);
   crashStand.rotation.z = 0.05;
   group.add(crashStand);
 
   const crashBase = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.03, 8), standMat);
-  crashBase.position.set(-0.43, 0.02, 0.3);
+  crashBase.position.set(-0.41, 0.02, 0.6);
   group.add(crashBase);
 
   group.traverse((object) => {
@@ -135,8 +135,8 @@ export function createDrums() {
     state,
 
     strikePoints: {
-      snare: new THREE.Vector3(0.01, 0.795, 0.44),
-      hihat: new THREE.Vector3(0.4, 0.945, 0.35),
+      snare: new THREE.Vector3(-0.1, 0.75, 0.44),
+      hihat: new THREE.Vector3(0.5, 0.87, 0.35),
       crash: new THREE.Vector3(-0.37, 1.23, 0.31),
     },
 

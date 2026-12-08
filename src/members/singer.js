@@ -35,9 +35,9 @@ const MODES = {
     roll: 0.07,
     open: 2.4,
     width: 0.86,
-    lean: 0.09,
+    lean: -0.09,
     shake: 0.006,
-    hand: new THREE.Vector3(-0.015, -0.035, 0.005),
+    hand: new THREE.Vector3(0.015, -0.035, 0.005),
     // Both hands clasp the mic at the chest, grille pointing at the floor.
     left: new THREE.Vector3(0.04, -0.065, 0.25),
     grip: GRIP,
@@ -73,8 +73,6 @@ export class Singer extends Member {
     this.mouthChest = new THREE.Vector3();
     this.handTarget = new THREE.Vector3();
     this.micDir = new THREE.Vector3();
-    this.micDown = new THREE.Vector3(0.04, -1, 0.02).normalize();
-    this.micDownQuat = new THREE.Quaternion().setFromUnitVectors(UP, this.micDown);
     this.micCenter = new THREE.Vector3();
     this.leftAim = new THREE.Vector3();
     this.rightAim = new THREE.Vector3();
@@ -158,7 +156,6 @@ export class Singer extends Member {
     if (this.micDir.lengthSq() < 1e-6) this.micDir.set(0, 1, 0);
     else this.micDir.normalize();
     this.mic.quaternion.setFromUnitVectors(UP, this.micDir);
-    this.mic.quaternion.slerp(this.micDownQuat, this.join);
 
     this.chest.rotation.x = this.lean + Math.sin(beat) * 0.012;
     this.chest.rotation.z += this.roll * 0.35 + jitter2;

@@ -667,7 +667,7 @@ body {
   position: fixed;
   left: 16px;
   right: 364px;
-  bottom: 16px;
+  bottom: 48px;
   height: min(50vh, 480px);
   z-index: 4;
   display: flex;

@@ -5,7 +5,7 @@ import { damp, placeSegment } from "../lib/math.js";
 import { flat } from "../lib/materials.js";
 
 const REST_DISTANCE = 0.08;
-const CONTACT_DISTANCE = 0.015;
+const CONTACT_DISTANCE = 0.001;
 const STICK_UP = 0.26;
 
 /**
@@ -44,7 +44,7 @@ export class Drummer extends Member {
     this.root.add(this.drums.group);
 
     const stickMat = flat(0xd8cbb2, { roughness: 0.6 });
-    const stickGeo = new THREE.CylinderGeometry(0.015, 0.009, 1, 5);
+    const stickGeo = new THREE.CylinderGeometry(0.009, 0.015, 1, 5);
     this.stickLeft = new THREE.Mesh(stickGeo, stickMat);
     this.stickRight = new THREE.Mesh(stickGeo, stickMat);
     this.stickLeft.castShadow = true;
@@ -80,9 +80,9 @@ export class Drummer extends Member {
   /** Sticks always point at the sky, tilted slightly outwards. */
   placeStick(hand, name, handPos) {
     this._stickDir
-      .set(name === "left" ? 0.22 : -0.22, 1, 0.08)
+      .set(name === "left" ? -2 : 2, -0.1, 3)
       .normalize();
-    this._base.copy(handPos).addScaledVector(this._stickDir, -0.02);
+    this._base.copy(handPos).addScaledVector(this._stickDir, 0.02);
     this._tip.copy(handPos).addScaledVector(this._stickDir, STICK_UP);
     placeSegment(hand.stick, this._base, this._tip);
   }

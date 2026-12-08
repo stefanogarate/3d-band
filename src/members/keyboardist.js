@@ -93,7 +93,13 @@ export class Keyboardist extends Member {
       hand.hold = Math.max(0, hand.hold - dt);
       hand.tap = damp(hand.tap, 0, 11, dt);
 
-      const section = hand.hold > 0 && hand.section ? hand.section : this.activeSection;
+      let section = hand.hold > 0 && hand.section ? hand.section : this.activeSection;
+      // Cada mano respeta su lado del teclado para no cruzar el cuerpo:
+      // al tocar a la derecha, el brazo izquierdo no se va a la derecha (se queda en su lado),
+      // y al tocar a la izquierda, el brazo derecho no se va a la izquierda.
+      if (name === "left" && section === "right") section = "mid";
+      if (name === "right" && section === "left") section = "mid";
+
       let x = hand.baseX;
       // The keyboard now faces the player, so local X is mirrored in the world.
       if (section === "mid") x = -hand.side * 0.1;

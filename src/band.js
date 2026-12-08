@@ -32,7 +32,7 @@ export class Band {
       guitar: { x: 2.0, z: 1.15, rotation: -0.32 },
       bass: { x: -1.75, z: 1.5, rotation: -0.2 },
       keys: { x: -3.45, z: -0.55, rotation: 0.45 },
-      drums: { x: 0.55, z: -1.9, rotation: 0 },
+      drums: { x: -0.8, z: -1.9, rotation: 0 },
       vocal: { x: -0.15, z: 2.35, rotation: 0.04 },
     };
 

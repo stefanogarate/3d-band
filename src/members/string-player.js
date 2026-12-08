@@ -96,7 +96,7 @@ export class StringPlayer extends Member {
     }
     const anchor = this.guitar.strumAnchor;
     this.strumRaw
-      .set(anchor.x, anchor.y + offset, anchor.z + 0.006)
+      .set(anchor.x, anchor.y + offset, anchor.z + 0.1)
       .applyMatrix4(this.guitarMatrix);
 
     this.arms.left.aim(this.fretRaw, dt, 15);
