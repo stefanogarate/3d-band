@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="theme-color" content="#07080c" />
+    <title>BANDA — low poly session</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0f15'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f2b25c'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div class="vignette"></div>
+
+    <header class="masthead">
+      <p class="masthead-kicker"><span class="live-dot"></span> sesión en vivo</p>
+      <h1>BANDA</h1>
+      <p class="masthead-sub">low poly · three.js</p>
+    </header>
+
+    <aside class="panel" id="panel">
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker">consola</p>
+          <h2>Escenario</h2>
+        </div>
+      </div>
+
+      <div class="panel-scroll">
+        <section class="block">
+          <div class="block-head">
+            <h3>Escenario</h3>
+            <button id="reset" class="link">Formación</button>
+          </div>
+          <div class="stage-map" id="stage-map">
+            <div class="stage-ellipse"></div>
+            <div class="stage-label back">fondo</div>
+            <div class="stage-label front">público</div>
+            <div id="stage-nodes"></div>
+          </div>
+          <p class="hint">Arrastrá los puntos para ubicar a cada músico.</p>
+        </section>
+
+        <section class="block bpm-block">
+          <div class="block-head">
+            <h3>Tempo</h3>
+            <b><span id="bpm-val">112</span> bpm</b>
+          </div>
+          <input id="bpm" class="range" type="range" min="70" max="168" step="1" value="112" />
+        </section>
+
+        <p class="footnote">
+          Todo es geometría low poly generada en código: manos redondas, sin dedos.
+          Programá a cada músico en el timeline y dale play.
+        </p>
+      </div>
+    </aside>
+
+    <button id="panel-toggle" class="panel-toggle" aria-label="Mostrar u ocultar controles" aria-expanded="true">
+      <span></span><span></span><span></span>
+    </button>
+
+    <section class="timeline" id="timeline" aria-label="Timeline de la banda">
+      <button
+        class="timeline-grip"
+        id="timeline-grip"
+        aria-expanded="true"
+        aria-controls="timeline-body"
+      >
+        <span class="grip-bar"></span>
+        <span class="timeline-grip-label">Timeline</span>
+        <span class="timeline-grip-icon">⌄</span>
+      </button>
+
+      <div class="timeline-head">
+        <div class="timeline-transport">
+          <button id="play" class="transport-btn" aria-pressed="false" aria-label="Reproducir">
+            <span class="ico">▶</span><span class="lbl">Play</span>
+          </button>
+          <button id="stop" class="transport-btn stop" aria-label="Detener">
+            <span class="ico">■</span>
+          </button>
+          <div class="timeline-position">
+            <b id="pos-bar">1.1</b>
+            <span id="pos-total">/ 8 compases</span>
+          </div>
+        </div>
+
+        <div class="timeline-meta">
+          <span class="loop-chip">loop</span>
+          <span class="seg-label">compases</span>
+          <div id="bars-seg"></div>
+        </div>
+      </div>
+
+      <div class="timeline-body" id="timeline-body">
+        <div class="timeline-grid" id="timeline-grid"></div>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

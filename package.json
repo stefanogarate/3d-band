@@ -1,0 +1,18 @@
+{
+  "name": "banda",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Animaciones low poly de una banda, parametrizadas con Three.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.186.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8"
+  }
+}
