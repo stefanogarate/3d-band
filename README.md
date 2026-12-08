@@ -2,6 +2,13 @@
 
 Escenario 3D interactivo hecho con **Three.js** (Vite, JavaScript plano). Cinco músicos low-poly tocan en un escenario con luces de concierto, y cada uno se puede controlar desde el panel o desde la consola del navegador.
 
+
+> 🚨 No hacen música, solo tocan para que puedas poner tu música encima y hagas tu video!
+
+![Captura de pantalla](./public/screenshots/banda.png)
+![Captura de pantalla](./public/screenshots/timeline.png)
+
+
 ## Arrancar
 
 ```bash
